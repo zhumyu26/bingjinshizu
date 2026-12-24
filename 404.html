@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - 页面未找到</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #2b2c30;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .illustration {
+      width: 100%;
+      max-width: 620px;
+      margin-bottom: 10px;
+    }
+
+    .illustration svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulseBubble {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .floating-ball {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    .floating-dot {
+      animation: floatSlow 4.2s ease-in-out infinite 0.8s;
+    }
+
+    .ups-bubble {
+      transform-origin: 212px 192px;
+      animation: pulseBubble 2.8s ease-in-out infinite;
+    }
+
+    .message {
+      margin-bottom: 32px;
+      padding: 0 16px;
+    }
+
+    .message h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #f3f4f6;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .message p {
+      font-size: 14px;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      outline: none;
+    }
+
+    .btn-back {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-back:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-home {
+      background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(244, 81, 30, 0.35);
+    }
+
+    .btn-home:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(244, 81, 30, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .message h1 {
+        font-size: 19px;
+      }
+
+      .message p {
+        font-size: 13px;
+      }
+
+      .actions {
+        flex-direction: column;
+        padding: 0 24px;
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 13px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="illustration">
+      <svg viewBox="0 0 800 450" fill="none" xmlns="http://w3.org">
+        <defs>
+          <radialGradient id="groundGrad" cx="50%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#48494f" />
+            <stop offset="70%" stop-color="#35363b" />
+            <stop offset="100%" stop-color="#2b2c30" />
+          </radialGradient>
+
+          <linearGradient id="sideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b8bac2" />
+            <stop offset="100%" stop-color="#8b8e99" />
+          </linearGradient>
+
+          <linearGradient id="frontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#e4e6eb" />
+          </linearGradient>
+
+          <radialGradient id="sphereGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#cfd2da" />
+            <stop offset="100%" stop-color="#7c808c" />
+          </radialGradient>
+
+          <radialGradient id="spotGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="75%" stop-color="#e5e7eb" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#9ca3af" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- 地面与聚光灯 -->
+        <path d="M 110 385 Q 400 225 690 385 L 690 450 L 110 450 Z" fill="url(#groundGrad)" />
+        <ellipse cx="400" cy="295" rx="220" ry="22" fill="#222327" opacity="0.75" />
+        <ellipse cx="320" cy="292" rx="75" ry="12" fill="url(#spotGlow)" />
+        <ellipse cx="495" cy="292" rx="80" ry="12" fill="url(#spotGlow)" />
+
+        <!-- 3D 404 字体 -->
+        <path d="M 272 135 L 288 125 L 336 125 L 336 225 L 352 225 L 352 252 L 336 252 L 336 290 L 320 295 L 320 252 L 245 252 L 245 225 L 272 135 Z" fill="url(#sideGrad)" />
+        <path d="M 288 125 L 336 125 L 336 225 L 352 225 L 352 252 L 336 252 L 336 290 L 302 290 L 302 252 L 248 252 L 248 225 L 288 125 Z M 302 162 L 278 225 L 302 225 Z" fill="url(#frontGrad)" />
+
+        <path d="M 398 122 C 362 122 346 155 346 208 C 346 261 362 294 398 294 L 414 294 C 450 294 466 261 466 208 C 466 155 450 122 414 122 Z" fill="url(#sideGrad)" />
+        <path d="M 412 122 C 376 122 360 155 360 208 C 360 261 376 294 412 294 C 448 294 464 261 464 208 C 464 155 448 122 412 122 Z M 412 152 C 428 152 434 172 434 208 C 434 244 428 264 412 264 C 396 264 390 244 390 208 C 390 172 396 152 412 152 Z" fill="url(#frontGrad)" />
+
+        <path d="M 482 135 L 498 125 L 546 125 L 546 225 L 562 225 L 562 252 L 546 252 L 546 290 L 530 295 L 530 252 L 455 252 L 455 225 L 482 135 Z" fill="url(#sideGrad)" />
+        <path d="M 498 125 L 546 125 L 546 225 L 562 225 L 562 252 L 546 252 L 546 290 L 512 290 L 512 252 L 458 252 L 458 225 L 498 125 Z M 512 162 L 488 225 L 512 225 Z" fill="url(#frontGrad)" />
+
+        <!-- 浮动球体 -->
+        <g class="floating-dot">
+          <circle cx="595" cy="278" r="14" fill="url(#sphereGrad)" />
+        </g>
+
+        <g class="floating-ball">
+          <ellipse cx="475" cy="408" rx="18" ry="5" fill="#1e1f22" opacity="0.6" />
+          <circle cx="475" cy="368" r="22" fill="url(#sphereGrad)" />
+        </g>
+
+        <!-- 左侧人物 -->
+        <g id="character">
+          <ellipse cx="242" cy="358" rx="24" ry="5" fill="#1e1f22" opacity="0.65" />
+          <path d="M 228 278 L 222 352 L 234 352 L 241 292 Z" fill="#5c8df6" />
+          <path d="M 241 292 L 252 352 L 264 352 L 255 278 Z" fill="#4a7be6" />
+          <path d="M 216 352 L 234 352 L 234 358 L 214 358 Z" fill="#1f2937" />
+          <path d="M 252 352 L 270 352 L 270 358 L 252 358 Z" fill="#1f2937" />
+          <path d="M 225 224 L 257 224 L 255 280 L 228 280 Z" fill="#ff7043" />
+          <path d="M 225 226 L 211 252 L 228 265 L 230 258 L 220 250 L 229 235 Z" fill="#f5b895" />
+          <path d="M 225 224 L 216 238 L 226 243 L 231 228 Z" fill="#f4511e" />
+          <circle cx="241" cy="206" r="11" fill="#f5b895" />
+          <path d="M 230 205 C 230 194 250 192 252 203 C 246 200 237 201 235 209 L 230 209 Z" fill="#1e2229" />
+          <path d="M 255 226 L 274 218 L 251 203 L 248 208 L 263 218 L 252 222 Z" fill="#f5b895" />
+          <path d="M 255 224 L 266 221 L 263 233 L 253 233 Z" fill="#f4511e" />
+        </g>
+
+        <!-- 对话气泡 -->
+        <g class="ups-bubble">
+          <circle cx="212" cy="192" r="16" fill="#4f7df3" />
+          <polygon points="223,202 230,206 225,196" fill="#4f7df3" />
+          <text x="212" y="196" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600" font-family="sans-serif">ups..</text>
+        </g>
+      </svg>
+    </div>
+    <div class="message">
+      <h1>点此<a href="https://www.yoozur.com/">购买微信号</a></h1>
+      <h2>哎呀，你要找的页面走丢了</h2>
+      <p>可能是链接已失效、地址输入有误，或者该内容已被移除。</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-back" onclick="goBack()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        返回上一页
+      </button>
+
+      <a href="/" class="btn btn-home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        返回首页
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      if (window.history.length > 1 && document.referrer !== "") {
+        window.history.back();
+      } else {
+        window.location.href = "/";
+      }
+    }
+  </script>
+</body>
+</html>
